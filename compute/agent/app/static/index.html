@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent SRE</title>
+<link rel="stylesheet" href="/static/hud.css">
+</head>
+<body>
+<header class="bar">
+  <div class="title">Agent SRE</div>
+  <div class="status"><span id="dot-worker" class="dot"></span>worker <span id="dot-link" class="dot"></span>malha <span id="host"></span></div>
+  <div class="right"><span id="clock"></span><button id="btn-token" class="ghost">Trocar token</button></div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main class="grid">
+  <section class="panel left">
+    <h2>Últimos 6 minutos</h2>
+    <svg id="chart" viewBox="0 0 300 110" preserveAspectRatio="none"></svg>
+    <div class="legend"><span class="k cpu">CPU</span><span class="k mem">Memória</span></div>
+    <dl class="facts">
+      <div><dt>Carga (1/5/15 min)</dt><dd id="f-load">-</dd></div>
+      <div><dt>Memória</dt><dd id="f-mem">-</dd></div>
+      <div><dt>Disco livre</dt><dd id="f-disk">-</dd></div>
+      <div><dt>Tempo ligado</dt><dd id="f-up">-</dd></div>
+    </dl>
+  </section>
+  <section class="panel center">
+    <svg id="hud" viewBox="0 0 400 400" role="img" aria-label="Uso de CPU, memória e disco">
+      <g class="spin-slow"><circle class="deco" cx="200" cy="200" r="188"/></g>
+      <g class="spin-rev"><circle class="deco2" cx="200" cy="200" r="66"/></g>
+      <g id="rings"></g>
+      <g class="readout">
+        <text x="200" y="184" id="t-cpu">-</text>
+        <text x="200" y="208" id="t-mem">-</text>
+        <text x="200" y="232" id="t-disk">-</text>
+      </g>
+    </svg>
+  </section>
+  <section class="panel right">
+    <h2>Conexões pela malha</h2>
+    <ul id="checks" class="rows"></ul>
+    <h2>Containers</h2>
+    <ul id="containers" class="rows"></ul>
+    <h2>Filas no Redis</h2>
+    <ul id="streams" class="rows"></ul>
+  </section>
+</main>
+<section class="panel bottom">
+  <nav class="tabs" role="tablist">
+    <button data-tab="alerts" class="on">Alertas</button>
+    <button data-tab="actions">Ações</button>
+    <button data-tab="approvals">Aprovações <span id="badge" class="badge" hidden>0</span></button>
+    <button data-tab="console">Console</button>
+  </nav>
+  <div id="pane" class="pane"></div>
+</section>
+<div id="toast" class="toast" hidden></div>
+<dialog id="login">
+  <form method="dialog" id="login-form">
+    <h2>Entrar</h2>
+    <p id="login-msg">Informe o token de acesso.</p>
+    <input id="login-token" type="password" autocomplete="off" required aria-label="Token">
+    <button class="solid">Entrar</button>
+  </form>
+</dialog>
+<script src="/static/hud.js"></script>
+</body>
+</html>
