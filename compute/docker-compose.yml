@@ -11,7 +11,7 @@ x-agent: &agent
 services:
   agent-api:
     <<: *agent
-    container_name: agent-api
+    container_name: donatello
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--no-server-header"]
     user: "10001:10001"
     read_only: true
@@ -28,7 +28,7 @@ services:
 
   agent-worker:
     <<: *agent
-    container_name: agent-worker
+    container_name: worker
     command: ["python", "-u", "worker/worker.py"]
     init: true
     pid: host                 # enxerga processos do host (top_processes)
