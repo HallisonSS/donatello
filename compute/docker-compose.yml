@@ -1,0 +1,51 @@
+name: ia-compute
+
+x-agent: &agent
+  build: ./agent
+  image: ia-agent:1.0
+  env_file: .env
+  restart: unless-stopped
+  networks: [assist_wg]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  agent-api:
+    <<: *agent
+    container_name: agent-api
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--no-server-header"]
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    ports:
+      - "${API_BIND:-127.0.0.1}:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  agent-worker:
+    <<: *agent
+    container_name: agent-worker
+    command: ["python", "-u", "worker/worker.py"]
+    init: true
+    pid: host                 # enxerga processos do host (top_processes)
+    tmpfs: [/tmp]
+    volumes:
+      - /:/host:ro            # disco/uso reais do host, somente leitura
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,sys,time; sys.exit(0 if time.time()-os.path.getmtime('/tmp/alive')<60 else 1)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  assist_wg:
+    name: assist_wg
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "1420"   # = MTU do wg0; evita travar em pacotes grandes (Postgres/Redis)
