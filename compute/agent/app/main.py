@@ -38,7 +38,7 @@ async def lifespan(_app):
     yield
 
 
-app = FastAPI(title="agent-api", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="Donatello", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.middleware("http")
