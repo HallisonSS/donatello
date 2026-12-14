@@ -19,7 +19,7 @@ from common import bus, db, llm
 from common import config as C
 from common.actions_spec import catalog, validate
 
-log = logging.getLogger("agent-api")
+log = logging.getLogger("Donatello")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 STATIC = Path(__file__).parent / "static"
 
