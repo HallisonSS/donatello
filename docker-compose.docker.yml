@@ -1,0 +1,6 @@
+# Opcional: libera docker_ps/docker_logs/docker_restart/docker_prune_images.
+# ATENÇÃO: o socket do Docker equivale a root no host. Use só se precisar, com ENABLE_DOCKER=true no .env.
+services:
+  agent-worker:
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
